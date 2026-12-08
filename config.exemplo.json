@@ -1,0 +1,10 @@
+{
+  "nome_instituicao": "Cartório de Registro de Imóveis",
+  "descricao_instituicao": "",
+  "pasta_fichas": "D:\\FICHAS",
+  "host": "0.0.0.0",
+  "porta": 8080,
+  "redes_permitidas": ["192.168.0.0/24", "127.0.0.1/32"],
+  "reindexar_minutos": 10,
+  "pasta_logs": "logs"
+}

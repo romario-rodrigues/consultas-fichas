@@ -1,0 +1,14 @@
+# Configuração e identidade visual de cada instalação (ver config.exemplo.json)
+config.json
+static/logo.png
+static/icone.png
+
+# Logs de consulta (têm IPs e quem abriu cada ficha) e do sistema
+logs/
+
+# Python
+__pycache__/
+*.pyc
+
+# Imagens soltas / prints de conversa
+WhatsApp Image*.jpeg
