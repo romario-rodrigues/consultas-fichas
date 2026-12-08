@@ -1,0 +1,4 @@
+# PDFs e imagens são binários: o git não deve converter fim de linha neles
+*.pdf binary
+*.png binary
+*.jpg binary
