@@ -214,8 +214,8 @@
 </head>
 <body>
 <header>
-  <a href="/" id="lnkLogo" title="Voltar ao início">{{LOGO}}</a>
-  <a href="/" id="btnInicio" title="Voltar à tela inicial">
+  <a href="./" id="lnkLogo" title="Voltar ao início">{{LOGO}}</a>
+  <a href="./" id="btnInicio" title="Voltar à tela inicial">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
     Início</a>
   <div id="slotBusca"></div>
@@ -368,7 +368,7 @@ function msg(html, erro) {
 function abrir(r, botao) {
   document.querySelectorAll("li button").forEach(b => b.classList.remove("ativo"));
   if (botao) botao.classList.add("ativo");
-  const url = "/pdf/" + encodeURIComponent(r.id);
+  const url = "pdf/" + encodeURIComponent(r.id);   // relativo: funciona também na demonstração
   $("frame").src = url;
   $("frame").hidden = false;
   $("vazio").style.display = "none";
@@ -400,7 +400,7 @@ async function buscar(termo, registrar = true) {
   mostrarRecentes(mat);
   msg('<span class="carregando"></span>Buscando…');
   try {
-    const resp = await fetch("/api/buscar?q=" + encodeURIComponent(termo));
+    const resp = await fetch("api/buscar?q=" + encodeURIComponent(termo));
     if (!resp.ok) throw new Error(resp.status);
     const d = await resp.json();
     if (d.indexando) { msg("O sistema está carregando a lista de fichas. Tente novamente em alguns segundos.", true); limparVisor(); return; }
@@ -446,7 +446,7 @@ document.querySelectorAll(".dicas code").forEach(c => c.onclick = () => { $("q")
 async function status() {
   const el = $("status");
   try {
-    const d = await (await fetch("/api/status")).json();
+    const d = await (await fetch("api/status")).json();
     el.className = d.erro ? "alerta" : "";
     el.textContent = d.erro ? "Atenção: " + d.erro
       : d.atualizado_em ? d.total.toLocaleString("pt-BR") + " fichas · atualizado " + d.atualizado_em.split(" ")[1]

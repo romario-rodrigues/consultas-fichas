@@ -7,9 +7,12 @@ Feito em **Python puro** (só a biblioteca padrão, nada para instalar além do 
 em HTML, CSS e JavaScript sem frameworks. Roda como tarefa agendada no servidor Windows onde as
 fichas já estão.
 
+**[▶ Ver a demonstração ao vivo](https://romario-rodrigues.github.io/consultas-fichas/)**
+(fichas fictícias; experimente `1234`, `matrícula 01234`, `1001 b` ou `10800`)
+
 ![Resultado da busca](docs/resultado.png)
 
-> As capturas usam fichas fictícias.
+> As capturas e a demonstração usam fichas fictícias.
 
 ## O problema
 
@@ -44,6 +47,21 @@ a busca é instantânea e o acesso é pelo navegador.
 | `config.exemplo.json` | Modelo de configuração |
 | `instalar.ps1` | Instala no servidor Windows: firewall, tarefa agendada e teste |
 | `iniciar.bat` | Roda manualmente, para testes |
+| `gerar_demo.py` | Gera a demonstração estática em `docs/` |
+| `docs/` | Demonstração publicada no GitHub Pages (e as capturas deste README) |
+
+## Demonstração (GitHub Pages)
+
+A demonstração usa a mesma `pagina.html` do site. Como o GitHub Pages não roda Python, o
+`docs/demo.js` faz o papel do servidor: responde `api/status` e `api/buscar` no próprio navegador,
+com a mesma regra de busca e ordenação do `app.py`, a partir do `docs/indice.json`. As fichas em
+`docs/pdf/` são PDFs fictícios gerados pelo `gerar_demo.py`.
+
+Depois de mudar a `pagina.html`, gere a demonstração de novo:
+
+```
+python gerar_demo.py
+```
 
 ## Configuração
 
